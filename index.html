@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050605">
+<meta name="description" content="NEXO — Natural. Funcional. Real. Apresentação visual dos produtos e conceitos de marca NEXO e projeto VOLT independente.">
+<title>NEXO — Natural. Funcional. Real.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050605;
+  --surface:#0b0d0b;
+  --surface-2:#111411;
+  --surface-3:#161a16;
+  --lime:#d5f52e;
+  --lime-dim:rgba(213,245,46,.12);
+  --lime-glow:rgba(213,245,46,.28);
+  --text:#f4f5f0;
+  --muted:#9ba296;
+  --border:rgba(255,255,255,.09);
+  --border-strong:rgba(213,245,46,.35);
+  --blue:#26b8f2;
+  --red:#ff4e55;
+  --orange:#ff9c36;
+  --font-display:'Space Grotesk',system-ui,sans-serif;
+  --font-sans:'Plus Jakarta Sans',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--text)}
+body{
+  font-family:var(--font-sans);
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+img{display:block;max-width:100%}
+
+/* Fundo técnico sutil */
+.grid-bg{
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size:64px 64px;
+}
+
+.wrap{width:min(1220px,calc(100% - 40px));margin:0 auto}
+
+/* Barra superior de telemetria */
+.ticker{
+  background:#090b09;
+  border-bottom:1px solid var(--border);
+  font-family:var(--font-mono);
+  font-size:.68rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--muted);
+  padding:8px 0;
+}
+.ticker-inner{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+}
+.ticker-dot{
+  display:inline-block;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--lime);
+  box-shadow:0 0 10px var(--lime);
+  margin-right:8px;
+}
+
+/* Header */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(5,6,5,.82);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.nav{
+  min-height:78px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+}
+.brand-link{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-shrink:0;
+}
+.brand-logo{
+  height:44px;
+  width:auto;
+  max-width:190px;
+  object-fit:contain;
+  mix-blend-mode:lighten;
+}
+.brand-fallback{
+  display:none;
+  flex-direction:column;
+}
+.brand-fallback strong{
+  font-family:var(--font-display);
+  font-size:1.75rem;
+  letter-spacing:.26em;
+  line-height:1;
+}
+.brand-fallback span{
+  font-family:var(--font-mono);
+  font-size:.54rem;
+  letter-spacing:.22em;
+  color:var(--lime);
+  margin-top:5px;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:28px;
+  font-size:.86rem;
+  font-weight:500;
+  color:#cfd4cb;
+}
+.nav-links a{
+  position:relative;
+  padding:6px 0;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--lime)}
+.nav-links a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:0;
+  height:2px;
+  background:var(--lime);
+  transition:width .25s ease;
+}
+.nav-links a:hover::after{width:100%}
+
+.nav-actions{display:flex;align-items:center;gap:12px}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  background:var(--lime);
+  color:#080a06;
+  padding:13px 22px;
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:.88rem;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  border-radius:4px;
+  border:1px solid var(--lime);
+  transition:all .22s ease;
+}
+.btn:hover{
+  background:transparent;
+  color:var(--lime);
+  box-shadow:0 0 24px var(--lime-dim);
+}
+.btn.outline{
+  background:rgba(255,255,255,.02);
+  color:var(--text);
+  border-color:rgba(255,255,255,.22);
+}
+.btn.outline:hover{
+  border-color:var(--lime);
+  color:var(--lime);
+  background:var(--lime-dim);
+}
+.btn.sm{padding:10px 16px;font-size:.78rem}
+
+.menu-toggle{
+  display:none;
+  width:42px;
+  height:42px;
+  border:1px solid var(--border);
+  border-radius:4px;
+  align-items:center;
+  justify-content:center;
+  font-size:1.2rem;
+  color:var(--text);
+}
+
+/* Mobile Drawer */
+.mobile-menu{
+  display:none;
+  flex-direction:column;
+  gap:14px;
+  padding:20px;
+  background:#090b09;
+  border-bottom:1px solid var(--border);
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{
+  padding:8px 0;
+  border-bottom:1px solid rgba(255,255,255,.05);
+  font-weight:600;
+}
+
+/* Eyebrow & Headings */
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--font-mono);
+  font-size:.72rem;
+  font-weight:600;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--lime);
+}
+.eyebrow::before{
+  content:"";
+  width:24px;
+  height:2px;
+  background:var(--lime);
+}
+
+/* Hero */
+.hero{
+  position:relative;
+  padding:72px 0 88px;
+  border-bottom:1px solid var(--border);
+  overflow:hidden;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  top:-120px;
+  right:-80px;
+  width:680px;
+  height:680px;
+  background:radial-gradient(circle, rgba(213,245,46,.16) 0%, rgba(213,245,46,.03) 42%, transparent 70%);
+  pointer-events:none;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:.92fr 1.08fr;
+  gap:52px;
+  align-items:center;
+}
+.hero h1{
+  font-family:var(--font-display);
+  font-size:clamp(3.2rem,6.6vw,6rem);
+  font-weight:700;
+  line-height:.94;
+  letter-spacing:-.04em;
+  margin:22px 0 24px;
+  text-transform:uppercase;
+}
+.hero h1 em{
+  font-style:normal;
+  color:var(--lime);
+  display:block;
+}
+.hero-lead{
+  font-size:1.08rem;
+  color:#c4cabf;
+  max-width:500px;
+  line-height:1.65;
+}
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-top:32px;
+}
+.hero-metrics{
+  margin-top:44px;
+  padding-top:26px;
+  border-top:1px solid var(--border);
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.metric strong{
+  display:block;
+  font-family:var(--font-display);
+  font-size:1.15rem;
+  color:var(--text);
+  letter-spacing:-.02em;
+}
+.metric span{
+  font-family:var(--font-mono);
+  font-size:.68rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+.hero-showcase{
+  position:relative;
+}
+.showcase-frame{
+  position:relative;
+  background:linear-gradient(160deg,#131713,#080a08);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:8px;
+  padding:14px;
+  box-shadow:0 30px 90px rgba(0,0,0,.85), 0 0 40px rgba(213,245,46,.07);
+}
+.showcase-frame img{
+  width:100%;
+  height:auto;
+  border-radius:4px;
+  object-fit:cover;
+}
+.hud-top{
+  position:absolute;
+  top:26px;
+  right:26px;
+  background:rgba(5,6,5,.86);
+  backdrop-filter:blur(8px);
+  border:1px solid var(--border-strong);
+  padding:8px 12px;
+  border-radius:4px;
+  font-family:var(--font-mono);
+  font-size:.68rem;
+  letter-spacing:.14em;
+  color:var(--lime);
+  text-transform:uppercase;
+}
+.hud-bottom{
+  position:absolute;
+  bottom:26px;
+  left:26px;
+  right:26px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  background:rgba(5,6,5,.88);
+  backdrop-filter:blur(10px);
+  border:1px solid var(--border);
+  padding:12px 16px;
+  border-radius:4px;
+  font-family:var(--font-mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.hud-bottom span:last-child{color:var(--lime)}
+
+/* Sections */
+.section{padding:92px 0}
+.section-dark{
+  background:var(--surface);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.section-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:32px;
+  margin-bottom:40px;
+}
+.section-header h2{
+  font-family:var(--font-display);
+  font-size:clamp(2.1rem,4.2vw,3.4rem);
+  line-height:1.02;
+  letter-spacing:-.035em;
+  margin-top:14px;
+  text-transform:uppercase;
+}
+.section-header p{
+  max-width:440px;
+  color:var(--muted);
+  font-size:.98rem;
+}
+
+/* Filter Bar */
+.filter-bar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:28px;
+}
+.filter-btn{
+  padding:9px 16px;
+  border-radius:4px;
+  border:1px solid var(--border);
+  background:var(--surface-2);
+  font-family:var(--font-mono);
+  font-size:.74rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+  transition:all .2s;
+}
+.filter-btn:hover{border-color:rgba(213,245,46,.4);color:var(--text)}
+.filter-btn.active{
+  background:var(--lime);
+  border-color:var(--lime);
+  color:#080a06;
+  font-weight:700;
+}
+
+/* Product Cards */
+.products-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.product-card{
+  background:linear-gradient(165deg,var(--surface-3),var(--surface));
+  border:1px solid var(--border);
+  border-radius:6px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  transition:transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+  position:relative;
+}
+.product-card:hover{
+  transform:translateY(-5px);
+  border-color:var(--border-strong);
+  box-shadow:0 22px 50px rgba(0,0,0,.65);
+}
+.product-card.hidden{display:none}
+.product-media{
+  position:relative;
+  height:240px;
+  background:#070907;
+  border-bottom:1px solid var(--border);
+  overflow:hidden;
+}
+.product-media img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 35%;
+  transition:transform .45s ease;
+}
+.product-card:hover .product-media img{transform:scale(1.05)}
+.product-tag{
+  position:absolute;
+  top:14px;
+  left:14px;
+  background:rgba(5,6,5,.84);
+  backdrop-filter:blur(6px);
+  border:1px solid var(--border);
+  padding:5px 10px;
+  border-radius:3px;
+  font-family:var(--font-mono);
+  font-size:.66rem;
+  letter-spacing:.14em;
+  color:var(--lime);
+  text-transform:uppercase;
+}
+.product-body{
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  flex:1;
+}
+.product-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:10px;
+}
+.product-body h3{
+  font-family:var(--font-display);
+  font-size:1.38rem;
+  letter-spacing:-.02em;
+}
+.accent-dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  flex-shrink:0;
+}
+.product-body p{
+  color:var(--muted);
+  font-size:.92rem;
+  margin-bottom:20px;
+  flex:1;
+}
+.product-footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-top:14px;
+  border-top:1px solid var(--border);
+  font-family:var(--font-mono);
+  font-size:.7rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.spec-badge{
+  color:#d9f598;
+  background:rgba(213,245,46,.08);
+  border:1px solid rgba(213,245,46,.25);
+  padding:4px 9px;
+  border-radius:3px;
+}
+.status-txt{color:var(--muted)}
+
+/* SVG Blueprint fallback para itens sem foto */
+.blueprint-box{
+  display:none;
+  width:100%;
+  height:100%;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(213,245,46,.12), transparent 65%),
+    linear-gradient(to right, rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,.03) 1px, transparent 1px),
+    #070907;
+  background-size:auto, 24px 24px, 24px 24px, auto;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  text-align:center;
+}
+.blueprint-box span{
+  margin-top:10px;
+  font-family:var(--font-mono);
+  font-size:.66rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--lime);
+}
+
+/* Conceito / Manifesto */
+.concept-grid{
+  display:grid;
+  grid-template-columns:1fr 1.05fr;
+  gap:52px;
+  align-items:center;
+}
+.manifesto-poster{
+  position:relative;
+  background:linear-gradient(145deg,#121710,#070907);
+  border:1px solid var(--border-strong);
+  border-radius:8px;
+  padding:42px;
+  min-height:430px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  overflow:hidden;
+}
+.manifesto-poster::after{
+  content:"NEXO";
+  position:absolute;
+  right:-18px;
+  bottom:-28px;
+  font-family:var(--font-display);
+  font-size:8.5rem;
+  font-weight:700;
+  line-height:1;
+  color:rgba(213,245,46,.04);
+  pointer-events:none;
+}
+.poster-top{
+  display:flex;
+  justify-content:space-between;
+  font-family:var(--font-mono);
+  font-size:.7rem;
+  letter-spacing:.18em;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+.poster-words{
+  font-family:var(--font-display);
+  font-size:clamp(3rem,5.5vw,5rem);
+  font-weight:700;
+  line-height:.93;
+  letter-spacing:-.04em;
+  text-transform:uppercase;
+  margin:28px 0;
+}
+.poster-words span{color:var(--lime);display:block}
+.poster-bottom{
+  font-family:var(--font-mono);
+  font-size:.72rem;
+  letter-spacing:.16em;
+  color:var(--lime);
+  text-transform:uppercase;
+}
+
+.concept-copy h2{
+  font-family:var(--font-display);
+  font-size:clamp(2.1rem,4vw,3.3rem);
+  line-height:1.04;
+  letter-spacing:-.035em;
+  text-transform:uppercase;
+  margin:16px 0 18px;
+}
+.concept-copy > p{
+  color:var(--muted);
+  font-size:1.02rem;
+  margin-bottom:30px;
+}
+.pillars{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+.pillar{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:20px;
+  transition:border-color .2s;
+}
+.pillar:hover{border-color:rgba(213,245,46,.35)}
+.pillar-num{
+  font-family:var(--font-mono);
+  font-size:.68rem;
+  color:var(--lime);
+  letter-spacing:.14em;
+  margin-bottom:8px;
+}
+.pillar h3{
+  font-family:var(--font-display);
+  font-size:1.08rem;
+  margin-bottom:6px;
+}
+.pillar p{
+  font-size:.88rem;
+  color:var(--muted);
+}
+
+/* Sabores Interativos */
+.flavors-layout{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:28px;
+  align-items:stretch;
+}
+.flavors-list{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+.flavor-btn{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:16px 18px;
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  border-radius:6px;
+  text-align:left;
+  transition:all .2s;
+}
+.flavor-btn:hover{border-color:rgba(255,255,255,.25)}
+.flavor-btn.active{
+  background:#151a14;
+  border-color:var(--lime);
+  box-shadow:0 0 25px rgba(213,245,46,.08);
+}
+.flavor-swatch{
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  flex-shrink:0;
+}
+.flavor-btn strong{
+  display:block;
+  font-family:var(--font-display);
+  font-size:1rem;
+}
+.flavor-btn small{
+  display:block;
+  font-family:var(--font-mono);
+  font-size:.66rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-top:2px;
+}
+.flavor-preview{
+  background:linear-gradient(155deg,#141813,#080a08);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:30px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  position:relative;
+  overflow:hidden;
+}
+.flavor-glow{
+  position:absolute;
+  top:-40px;
+  right:-40px;
+  width:190px;
+  height:190px;
+  border-radius:50%;
+  background:var(--lime);
+  opacity:.16;
+  filter:blur(36px);
+  transition:background .3s ease;
+  pointer-events:none;
+}
+.flavor-preview-tag{
+  font-family:var(--font-mono);
+  font-size:.7rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--lime);
+}
+.flavor-preview h3{
+  font-family:var(--font-display);
+  font-size:2rem;
+  line-height:1.1;
+  margin:14px 0 10px;
+}
+.flavor-preview p{
+  color:var(--muted);
+  font-size:.94rem;
+}
+.flavor-meta{
+  margin-top:24px;
+  padding-top:16px;
+  border-top:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  font-family:var(--font-mono);
+  font-size:.7rem;
+  color:#cfd4cb;
+  text-transform:uppercase;
+}
+
+/* Projeto VOLT */
+.volt-section{
+  position:relative;
+  background:linear-gradient(180deg,#070907 0%,#0c100b 50%,#050605 100%);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.volt-banner{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:6px 12px;
+  border:1px solid var(--border-strong);
+  background:var(--lime-dim);
+  border-radius:4px;
+  font-family:var(--font-mono);
+  font-size:.7rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--lime);
+  margin-bottom:16px;
+}
+.volt-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px;
+  margin-top:32px;
+}
+.volt-card{
+  background:#080a08;
+  border:1px solid var(--border);
+  border-radius:8px;
+  overflow:hidden;
+}
+.volt-media{
+  height:360px;
+  background:#050605;
+  position:relative;
+}
+.volt-media img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.volt-card figcaption{
+  padding:16px 20px;
+  border-top:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  font-family:var(--font-mono);
+  font-size:.74rem;
+  letter-spacing:.08em;
+  color:#c5ccc0;
+}
+.volt-note{
+  margin-top:22px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:.86rem;
+  color:var(--muted);
+}
+.volt-note::before{
+  content:"";
+  width:28px;
+  height:2px;
+  background:var(--lime);
+  flex-shrink:0;
+}
+
+/* Academias Parceiras */
+.partner-box{
+  background:linear-gradient(145deg,#121611,#090b09);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:36px;
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:28px;
+  align-items:center;
+}
+.partner-box h3{
+  font-family:var(--font-display);
+  font-size:1.5rem;
+  margin-bottom:8px;
+}
+.partner-box p{
+  color:var(--muted);
+  max-width:680px;
+  font-size:.96rem;
+}
+.status-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 16px;
+  border-radius:4px;
+  border:1px solid var(--border-strong);
+  background:var(--lime-dim);
+  font-family:var(--font-mono);
+  font-size:.72rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--lime);
+  white-space:nowrap;
+}
+
+/* CTA Final */
+.cta-band{
+  background:var(--lime);
+  color:#080a06;
+  padding:74px 0;
+}
+.cta-flex{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:32px;
+}
+.cta-eyebrow{
+  font-family:var(--font-mono);
+  font-size:.74rem;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:#252d12;
+}
+.cta-band h2{
+  font-family:var(--font-display);
+  font-size:clamp(2.2rem,4.5vw,3.8rem);
+  line-height:.98;
+  letter-spacing:-.04em;
+  text-transform:uppercase;
+  margin:12px 0 14px;
+}
+.cta-band p{
+  max-width:560px;
+  color:#242b14;
+  font-weight:500;
+}
+.cta-band .btn{
+  background:#080a06;
+  color:var(--lime);
+  border-color:#080a06;
+  flex-shrink:0;
+}
+.cta-band .btn:hover{
+  background:transparent;
+  color:#080a06;
+}
+
+/* Footer */
+.footer{
+  background:#040504;
+  border-top:1px solid var(--border);
+  padding:42px 0;
+  color:var(--muted);
+  font-size:.82rem;
+}
+.footer-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  padding-bottom:24px;
+  border-bottom:1px solid var(--border);
+}
+.footer-brand strong{
+  font-family:var(--font-display);
+  font-size:1.4rem;
+  letter-spacing:.26em;
+  color:var(--text);
+  display:block;
+}
+.footer-brand span{
+  font-family:var(--font-mono);
+  font-size:.6rem;
+  letter-spacing:.2em;
+  color:var(--lime);
+}
+.footer-disclaimer{
+  margin-top:20px;
+  font-size:.75rem;
+  line-height:1.6;
+  color:#788074;
+  max-width:860px;
+}
+
+/* Responsivo */
+@media(max-width:960px){
+  .hero-grid,.concept-grid,.flavors-layout{grid-template-columns:1fr}
+  .products-grid{grid-template-columns:repeat(2,1fr)}
+  .nav-links{display:none}
+  .menu-toggle{display:flex}
+  .section-header{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:640px){
+  .wrap{width:min(100% - 28px,1220px)}
+  .ticker-inner span:last-child{display:none}
+  .hero{padding:48px 0 60px}
+  .hero-metrics{grid-template-columns:1fr;gap:14px}
+  .products-grid,.pillars,.flavors-list,.volt-grid{grid-template-columns:1fr}
+  .partner-box,.cta-flex,.footer-top{grid-template-columns:1fr;flex-direction:column;align-items:flex-start}
+  .manifesto-poster{padding:28px;min-height:320px}
+  .volt-media{height:270px}
+  .hud-bottom{flex-direction:column;align-items:flex-start;gap:4px}
+}
+</style>
+</head>
+<body class="grid-bg">
+
+<!-- Barra superior -->
+<div class="ticker">
+  <div class="wrap ticker-inner">
+    <div><span class="ticker-dot"></span>NEXO PERFORMANCE LABS // NATURAL · FUNCIONAL · REAL</div>
+    <span>APRESENTAÇÃO DE MARCA & LINHA CONCEITO</span>
+  </div>
+</div>
+
+<!-- Cabeçalho -->
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand-link" href="#inicio" aria-label="NEXO — Página inicial">
+      <img class="brand-logo" src="assets/0.jpg"
+           onerror="if(!this.dataset.r){this.dataset.r=1;this.src='0.jpg';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"
+           alt="NEXO — Natural. Funcional. Real.">
+      <div class="brand-fallback">
+        <strong>NEXO</strong>
+        <span>NATURAL. FUNCIONAL. REAL.</span>
+      </div>
+    </a>
+
+    <nav class="nav-links" aria-label="Navegação principal">
+      <a href="#produtos">Produtos</a>
+      <a href="#conceito">Conceito</a>
+      <a href="#sabores">Sabores</a>
+      <a href="#volt">Projeto VOLT</a>
+      <a href="#academias">Academias</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn sm" href="#contato">Seja Parceiro ↗</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+    </div>
+  </div>
+
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Menu mobile">
+    <a href="#produtos">Produtos</a>
+    <a href="#conceito">Conceito</a>
+    <a href="#sabores">Sabores</a>
+    <a href="#volt">Projeto VOLT</a>
+    <a href="#academias">Academias</a>
+    <a href="#contato" style="color:var(--lime)">Seja Parceiro ↗</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Energia natural para o seu ritmo</div>
+        <h1>Seu ritmo.<em>Seu nexo.</em></h1>
+        <p class="hero-lead">Uma linha de produtos pensada para acompanhar a rotina de quem se movimenta, treina e busca escolhas mais conscientes — sem abrir mão do sabor e do design funcional.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#produtos">Explorar Linha <span>↘</span></a>
+          <a class="btn outline" href="#conceito">Conhecer Conceito</a>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric">
+            <strong>06 ITENS</strong>
+            <span>Linha conceitual</span>
+          </div>
+          <div class="metric">
+            <strong>DESIGN ATIVO</strong>
+            <span>Uso diário & treino</span>
+          </div>
+          <div class="metric">
+            <strong>ZERO EXCESSO</strong>
+            <span>Identidade direta</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-showcase">
+        <div class="showcase-frame">
+          <div class="hud-top">NEXO // LINEUP 2026</div>
+          <img src="assets/catalogo.png"
+               onerror="this.onerror=null;this.src='catalogo.png';"
+               alt="Catálogo visual NEXO com garrafa, bebida, barra proteica, eletrólitos e shaker">
+          <div class="hud-bottom">
+            <span>Hidratação · Nutrição · Acessórios</span>
+            <span>Conceito Visual</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUTOS -->
+  <section class="section section-dark" id="produtos">
+    <div class="wrap">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Conheça a linha</div>
+          <h2>Feita para acompanhar<br>o seu movimento.</h2>
+        </div>
+        <p>Do dia a dia ao treino, a proposta NEXO reúne produtos práticos em uma identidade visual forte, moderna e reconhecível.</p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filtrar produtos por categoria">
+        <button class="filter-btn active" data-filter="todos">Todos (06)</button>
+        <button class="filter-btn" data-filter="hidratacao">Hidratação</button>
+        <button class="filter-btn" data-filter="nutricao">Nutrição</button>
+        <button class="filter-btn" data-filter="acessorios">Acessórios & Lifestyle</button>
+      </div>
+
+      <div class="products-grid">
+        <!-- 01 -->
+        <article class="product-card" data-category="hidratacao">
+          <div class="product-media">
+            <span class="product-tag">01 / Hidratação</span>
+            <img loading="lazy" src="assets/garrafa-nexo.png"
+                 onerror="this.onerror=null;this.src='garrafa-nexo.png';"
+                 alt="Garrafa esportiva NEXO verde-limão">
+          </div>
+          <div class="product-body">
+            <div class="product-top">
+              <h3>Garrafa NEXO</h3>
+              <span class="accent-dot" style="background:var(--lime)"></span>
+            </div>
+            <p>Design ergonômico, pegada texturizada e tampa prática para levar sua bebida com você em qualquer treino.</p>
+            <div class="product-footer">
+              <span class="spec-badge">350 ml</span>
+              <span class="status-txt">Conceito</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="product-card" data-category="hidratacao">
+          <div class="product-media">
+            <span class="product-tag">02 / Bebida</span>
+            <img loading="lazy" src="assets/bebida-nexo.png"
+                 onerror="this.onerror=null;this.src='bebida-nexo.png';"
+                 alt="Lata de bebida NEXO">
+          </div>
+          <div class="product-body">
+            <div class="product-top">
+              <h3>Bebida NEXO</h3>
+              <span class="accent-dot" style="background:var(--blue)"></span>
+            </div>
+            <p>Uma proposta refrescante com identidade esportiva, criada para diferentes momentos da rotina ativa.</p>
+            <div class="product-footer">
+              <span class="spec-badge">Pronta p/ beber</span>
+              <span class="status-txt">Conceito</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="product-card" data-category="nutricao">
+          <div class="product-media">
+            <span class="product-tag">03 / Nutrição</span>
+            <img loading="lazy" src="assets/barra-proteica.png"
+                 onerror="this.onerror=null;this.src='barra-proteica.png';"
+                 alt="Barra proteica NEXO">
+          </div>
+          <div class="product-body">
+            <div class="product-top">
+              <h3>Barra Proteica</h3>
+              <span class="accent-dot" style="background:var(--orange)"></span>
+            </div>
+            <p>Formato compacto para levar na mochila e encaixar nos intervalos de um dia cheio com praticidade.</p>
+            <div class="product-footer">
+              <span class="spec-badge">40 g</span>
+              <span class="status-txt">Conceito</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="product-card" data-category="hidratacao">
+          <div class="product-media">
+            <span class="product-tag">04 / Hidratação</span>
+            <img loading="lazy" src="assets/eletrolitos-nexo.png"
+                 onerror="this.onerror=null;this.src='eletrolitos-nexo.png';"
+                 alt="Eletrólitos em pó NEXO">
+          </div>
+          <div class="product-body">
+            <div class="product-top">
+              <h3>Eletrólitos em Pó</h3>
+              <span class="accent-dot" style="background:var(--blue)"></span>
+            </div>
+            <p>Opção solúvel para preparo rápido de bebida, pensada para acompanhar uma rotina em movimento.</p>
+            <div class="product-footer">
+              <span class="spec-badge">300 g</span>
+              <span class="status-txt">Conceito</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 05 (Com blueprint automático se shaker-nexo.png não existir ainda) -->
+        <article class="product-card" data-category="acessorios">
+          <div class="product-media">
+            <span class="product-tag">05 / Acessórios</span>
+            <img loading="lazy" src="assets/shaker-nexo.png"
+                 onerror="if(!this.dataset.r){this.dataset.r=1;this.src='shaker-nexo.png';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"
+                 alt="Shaker preto NEXO com tampa verde-limão">
+            <div class="blueprint-box">
+              <svg width="84" height="118" viewBox="0 0 84 118" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="26" y="6" width="32" height="10" rx="2" stroke="#d5f52e" stroke-width="1.6"/>
+                <path d="M18 16H66L69 28H15L18 16Z" fill="rgba(213,245,46,0.14)" stroke="#d5f52e" stroke-width="1.6"/>
+                <path d="M18 28H66L61 106C60.8 109.3 58 112 54.7 112H29.3C26 112 23.2 109.3 23 106L18 28Z" stroke="rgba(244,245,240,0.55)" stroke-width="1.6"/>
+                <line x1="25" y1="52" x2="36" y2="52" stroke="#d5f52e" stroke-width="1.4"/>
+                <line x1="25" y1="68" x2="33" y2="68" stroke="rgba(255,255,255,0.35)" stroke-width="1.4"/>
+                <line x1="25" y1="84" x2="36" y2="84" stroke="#d5f52e" stroke-width="1.4"/>
+                <text x="42" y="72" fill="#d5f52e" font-family="monospace" font-size="8" text-anchor="middle" letter-spacing="2">NEXO</text>
+              </svg>
+              <span>Blueprint // Shaker 400ml</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-top">
+              <h3>Shaker NEXO</h3>
+              <span class="accent-dot" style="background:var(--lime)"></span>
+            </div>
+            <p>Recipiente reutilizável com vedação segura e tampa prática para misturar e transportar suas bebidas.</p>
+            <div class="product-footer">
+              <span class="spec-badge">400 ml</span>
+              <span class="status-txt">Conceito</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 06 -->
+        <article class="product-card" data-category="acessorios">
+          <div class="product-media">
+            <span class="product-tag">06 / Estilo de Vida</span>
+            <img loading="lazy" src="assets/lifestyle-nexo.png"
+                 onerror="this.onerror=null;this.src='lifestyle-nexo.png';"
+                 alt="NEXO Essentials antes do treino">
+          </div>
+          <div class="product-body">
+            <div class="product-top">
+              <h3>NEXO Essentials</h3>
+              <span class="accent-dot" style="background:var(--red)"></span>
+            </div>
+            <p>Acessórios e itens de uso diário com estética minimalista e a assinatura visual da marca.</p>
+            <div class="product-footer">
+              <span class="spec-badge">Linha Exclusiva</span>
+              <span class="status-txt">Em desenvolvimento</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCEITO -->
+  <section class="section" id="conceito">
+    <div class="wrap concept-grid">
+      <div class="manifesto-poster">
+        <div class="poster-top">
+          <span>A Essência da Marca</span>
+          <span>01 // DNA</span>
+        </div>
+        <div class="poster-words">
+          Natural.
+          <span>Funcional.</span>
+          Real.
+        </div>
+        <div class="poster-bottom">Menos excesso. Mais propósito.</div>
+      </div>
+
+      <div class="concept-copy">
+        <div class="eyebrow">O conceito NEXO</div>
+        <h2>Produtos que se conectam à sua rotina.</h2>
+        <p>NEXO é uma marca-conceito voltada a pessoas que valorizam praticidade, movimento e design. A identidade combina tons escuros, detalhes em verde-lima e uma linguagem direta para criar uma experiência visual consistente em toda a linha.</p>
+
+        <div class="pillars">
+          <div class="pillar">
+            <div class="pillar-num">01 // FORMA</div>
+            <h3>Design funcional</h3>
+            <p>Formas e formatos ergonômicos pensados para o uso cotidiano e esportivo.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">02 // ESTÉTICA</div>
+            <h3>Identidade marcante</h3>
+            <p>Uma linguagem visual consistente e imediata entre todos os produtos.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">03 // MOBILIDADE</div>
+            <h3>Praticidade real</h3>
+            <p>Itens leves, fáceis de transportar e simples de integrar à sua rotina.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">04 // CLAREZA</div>
+            <h3>Comunicação direta</h3>
+            <p>Propostas apresentadas com transparência, foco e sem exageros.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SABORES INTERATIVOS -->
+  <section class="section section-dark" id="sabores">
+    <div class="wrap">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Explore as opções</div>
+          <h2>Cor, sabor e<br>personalidade.</h2>
+        </div>
+        <p>Selecione um sabor abaixo para visualizar a proposta sensorial. As opções são conceitos visuais e podem ser ajustadas na formulação final.</p>
+      </div>
+
+      <div class="flavors-layout">
+        <div class="flavors-list" id="flavorsList">
+          <button class="flavor-btn active" data-name="Limão Natural" data-cat="Hidratação & Bebida" data-color="#d5f52e" data-desc="Perfil cítrico limpo, refrescante e direto — assinatura cromática principal da linha NEXO.">
+            <span class="flavor-swatch" style="background:#d5f52e"></span>
+            <div><strong>Limão Natural</strong><small>Cítrico · Assinatura NEXO</small></div>
+          </button>
+
+          <button class="flavor-btn" data-name="Frutas Vermelhas" data-cat="Hidratação & Eletrólitos" data-color="#ff4e55" data-desc="Notas equilibradas de frutas vermelhas com frescor leve para consumo durante ou após o treino.">
+            <span class="flavor-swatch" style="background:#ff4e55"></span>
+            <div><strong>Frutas Vermelhas</strong><small>Intenso · Refrescante</small></div>
+          </button>
+
+          <button class="flavor-btn" data-name="Tangerina" data-cat="Bebida & Eletrólitos" data-color="#ff9c36" data-desc="Sabor vibrante e aromático pensado para momentos de energia e hidratação ao longo do dia.">
+            <span class="flavor-swatch" style="background:#ff9c36"></span>
+            <div><strong>Tangerina</strong><small>Vibrante · Solar</small></div>
+          </button>
+
+          <button class="flavor-btn" data-name="Tropical / Blue Ice" data-cat="Eletrólitos em Pó" data-color="#26b8f2" data-desc="Sensação gelada e perfil tropical leve criado para máxima refrescância em treinos intensos.">
+            <span class="flavor-swatch" style="background:#26b8f2"></span>
+            <div><strong>Tropical / Blue Ice</strong><small>Gelado · Alta Refrescância</small></div>
+          </button>
+
+          <button class="flavor-btn" data-name="Avelã e Cacau" data-cat="Barra Proteica" data-color="#cba16a" data-desc="Combinação clássica e encorpada de cacau com notas de avelã para a linha de barras proteicas.">
+            <span class="flavor-swatch" style="background:#cba16a"></span>
+            <div><strong>Avelã e Cacau</strong><small>Nutrição · Encorpado</small></div>
+          </button>
+
+          <button class="flavor-btn" data-name="Banana e Canela" data-cat="Barra Proteica" data-color="#e4c95b" data-desc="Perfil reconfortante com toque especiado de canela, ideal para lanches rápidos antes do treino.">
+            <span class="flavor-swatch" style="background:#e4c95b"></span>
+            <div><strong>Banana e Canela</strong><small>Nutrição · Pré-treino</small></div>
+          </button>
+
+          <button class="flavor-btn" data-name="Coco e Chocolate" data-cat="Barra Proteica" data-color="#c7c7b9" data-desc="Equilíbrio suave entre coco e chocolate para variar a rotina de snacks práticos.">
+            <span class="flavor-swatch" style="background:#c7c7b9"></span>
+            <div><strong>Coco e Chocolate</strong><small>Nutrição · Equilibrado</small></div>
+          </button>
+        </div>
+
+        <div class="flavor-preview" id="flavorPreview">
+          <div class="flavor-glow" id="flavorGlow"></div>
+          <div>
+            <div class="flavor-preview-tag" id="flavorCat">Hidratação & Bebida</div>
+            <h3 id="flavorTitle">Limão Natural</h3>
+            <p id="flavorDesc">Perfil cítrico limpo, refrescante e direto — assinatura cromática principal da linha NEXO.</p>
+          </div>
+          <div class="flavor-meta">
+            <span>Status: Conceito Visual</span>
+            <span style="color:var(--lime)">NEXO LABS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETO VOLT -->
+  <section class="section volt-section" id="volt">
+    <div class="wrap">
+      <div class="volt-banner">⚡ Projeto Independente</div>
+      <div class="section-header" style="margin-bottom:18px">
+        <div>
+          <h2>VOLT — energia<br>no treino.</h2>
+        </div>
+        <p>Uma segunda apresentação visual, com identidade própria: preto, branco e verde-limão para uma proposta esportiva de bebidas, hidratação e exposição em academias.</p>
+      </div>
+      <p style="color:var(--muted);max-width:760px">A VOLT é exibida aqui como um projeto separado da NEXO. Cada marca mantém seu nome, visual e linha de produtos próprios.</p>
+
+      <div class="volt-grid">
+        <figure class="volt-card">
+          <div class="volt-media">
+            <img loading="lazy" src="assets/volt-academia.webp"
+                 onerror="if(!this.dataset.r){this.dataset.r=1;this.src='volt-academia.webp';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"
+                 alt="Expositor refrigerado VOLT em academia">
+            <div class="blueprint-box">
+              <svg width="96" height="140" viewBox="0 0 96 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="16" y="8" width="64" height="124" rx="4" stroke="rgba(244,245,240,0.55)" stroke-width="1.6"/>
+                <rect x="22" y="14" width="52" height="16" fill="rgba(213,245,46,0.16)" stroke="#d5f52e" stroke-width="1.4"/>
+                <text x="48" y="25" fill="#d5f52e" font-family="monospace" font-size="9" font-weight="bold" text-anchor="middle" letter-spacing="2">VOLT</text>
+                <line x1="22" y1="56" x2="74" y2="56" stroke="rgba(255,255,255,0.25)" stroke-width="1.4"/>
+                <line x1="22" y1="84" x2="74" y2="84" stroke="rgba(255,255,255,0.25)" stroke-width="1.4"/>
+                <line x1="22" y1="112" x2="74" y2="112" stroke="rgba(255,255,255,0.25)" stroke-width="1.4"/>
+                <rect x="28" y="38" width="10" height="18" rx="1" stroke="#d5f52e" stroke-width="1.2"/>
+                <rect x="43" y="38" width="10" height="18" rx="1" stroke="#d5f52e" stroke-width="1.2"/>
+                <rect x="58" y="38" width="10" height="18" rx="1" stroke="#d5f52e" stroke-width="1.2"/>
+              </svg>
+              <span>VOLT // Blueprint Expositor Academia</span>
+            </div>
+          </div>
+          <figcaption>
+            <span>VOLT / Conceito de exposição em academia</span>
+            <span style="color:var(--lime)">01</span>
+          </figcaption>
+        </figure>
+
+        <figure class="volt-card">
+          <div class="volt-media">
+            <img loading="lazy" src="assets/volt-garrafa.webp"
+                 onerror="if(!this.dataset.r){this.dataset.r=1;this.src='volt-garrafa.webp';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"
+                 alt="Garrafa esportiva VOLT e linha de sabores">
+            <div class="blueprint-box">
+              <svg width="96" height="140" viewBox="0 0 96 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="36" y="10" width="24" height="12" rx="2" stroke="#d5f52e" stroke-width="1.6"/>
+                <rect x="30" y="22" width="36" height="12" rx="2" fill="rgba(213,245,46,0.16)" stroke="#d5f52e" stroke-width="1.6"/>
+                <path d="M26 34H70V122C70 126.4 66.4 130 62 130H34C29.6 130 26 126.4 26 122V34Z" stroke="rgba(244,245,240,0.55)" stroke-width="1.6"/>
+                <polygon points="50,56 38,80 48,80 44,104 58,76 48,76" fill="rgba(213,245,46,0.22)" stroke="#d5f52e" stroke-width="1.5"/>
+              </svg>
+              <span>VOLT // Blueprint Garrafa Esportiva</span>
+            </div>
+          </div>
+          <figcaption>
+            <span>VOLT / Garrafa esportiva e linha de sabores</span>
+            <span style="color:var(--lime)">02</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <p class="volt-note">Apresentação conceitual. Imagens e especificações devem ser validadas antes de uso comercial.</p>
+    </div>
+  </section>
+
+  <!-- ACADEMIAS PARCEIRAS -->
+  <section class="section" id="academias">
+    <div class="wrap">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Perto de você</div>
+          <h2>Onde encontrar<br>a NEXO.</h2>
+        </div>
+        <p>Espaço dedicado às academias e pontos de venda oficiais confirmados da NEXO.</p>
+      </div>
+
+      <div class="partner-box">
+        <div>
+          <h3>Academias parceiras</h3>
+          <p>Os nomes e endereços ainda estão sendo consolidados para publicação oficial. Assim que as unidades parceiras forem confirmadas, esta área exibirá nome, cidade, endereço e link direto para localização.</p>
+        </div>
+        <div class="status-pill">● Lista em atualização</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band" id="contato">
+    <div class="wrap cta-flex">
+      <div>
+        <div class="cta-eyebrow">NEXO // Vamos nos conectar</div>
+        <h2>Natural é o nosso padrão.</h2>
+        <p>Quer conhecer a proposta, desenvolver uma parceria para sua academia ou acompanhar o lançamento da linha? Entre em contato e faça parte do próximo passo.</p>
+      </div>
+      <a class="btn" href="#academias">Seja Parceiro ↗</a>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <strong>NEXO</strong>
+        <span>NATURAL. FUNCIONAL. REAL.</span>
+      </div>
+      <div>© 2026 NEXO — Conceito de marca.</div>
+      <a href="#inicio" style="color:var(--lime);font-family:var(--font-mono);font-size:.75rem">VOLTAR AO TOPO ↑</a>
+    </div>
+    <p class="footer-disclaimer">Este site apresenta um conceito de marca e produtos para fins de apresentação. As imagens de produtos são visuais conceituais. Descrições, capacidades, ingredientes, composição e alegações de desempenho devem ser validados antes de qualquer comercialização.</p>
+  </div>
+</footer>
+
+<script>
+// Menu mobile
+const menuToggle = document.getElementById('menuToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+if (menuToggle && mobileMenu) {
+  menuToggle.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+}
+
+// Filtro de produtos
+const filterBtns = document.querySelectorAll('.filter-btn');
+const productCards = document.querySelectorAll('.product-card');
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    productCards.forEach(card => {
+      if (filter === 'todos' || card.dataset.category === filter) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  });
+});
+
+// Seletor interativo de sabores
+const flavorBtns = document.querySelectorAll('.flavor-btn');
+const flavorTitle = document.getElementById('flavorTitle');
+const flavorCat = document.getElementById('flavorCat');
+const flavorDesc = document.getElementById('flavorDesc');
+const flavorGlow = document.getElementById('flavorGlow');
+
+flavorBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    flavorBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    flavorTitle.textContent = btn.dataset.name;
+    flavorCat.innerHTML = btn.dataset.cat;
+    flavorCat.style.color = btn.dataset.color;
+    flavorDesc.textContent = btn.dataset.desc;
+    flavorGlow.style.background = btn.dataset.color;
+  });
+});
+</script>
+</body>
+</html>
